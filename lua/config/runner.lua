@@ -36,7 +36,7 @@ local function run()
     ps1 = { "pwsh", "-File", file },
     dosbatch = { "cmd", "/c", file },
     html = { "cmd", "/c", "start", "", file },
-    cpp = { "C:\\Users\\ruido\\Desktop\\Code\\C++\\cpp.exe", file },
+    cpp = { "C:\\Users\\ruido\\bin\\cpp.exe", file },
   }
 
   local cmd = commands[ft]

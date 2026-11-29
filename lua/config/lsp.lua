@@ -113,3 +113,8 @@ vim.keymap.set("n", "K", function()
   end
 end)
 
+-- Map <leader>c to code actions
+vim.keymap.set("n", "<leader>c", vim.lsp.buf.code_action, {
+    desc = "LSP Code Actions",
+})
+

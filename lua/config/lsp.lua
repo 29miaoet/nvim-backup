@@ -19,6 +19,19 @@ vim.lsp.config("ts_ls", {
 vim.lsp.config("basedpyright", {
   cmd = { "basedpyright-langserver", "--stdio" },
   filetypes = { "python" },
+  settings = {
+    basedpyright = {
+      analysis = {
+        typeCheckingMode = "standard",
+        diagnosticSeverityOverrides = {
+          reportUnusedCallResult = "none",
+          reportUnknownMemberType = "none",
+          reportUnknownArgumentType = "none",
+          reportUnknownVariableType = "none",
+        },
+      },
+    },
+  },
 })
 
 vim.lsp.config("clangd", {
@@ -28,6 +41,7 @@ vim.lsp.config("clangd", {
     "cpp",
     "objc",
     "objcpp",
+    "ino",
   },
   init_options = {
     fallbackFlags = {

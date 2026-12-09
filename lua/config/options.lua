@@ -40,3 +40,22 @@ vim.opt.shellpipe = "2>&1| Out-File -Encoding utf8"
 vim.opt.shellredir = "| Out-File -Encoding utf8"
 vim.opt.shellquote = ""
 vim.opt.shellxquote = ""
+
+-- Show a nerd font icon along with the file name
+_G.FileIcon = function()
+  local ok, devicons = pcall(require, "nvim-web-devicons")
+
+  if not ok then
+    return ""
+  end
+
+  local icon = devicons.get_icon(
+    vim.fn.expand("%:t"),
+    nil,
+    { default = true }
+  )
+
+  return icon or ""
+end
+
+vim.o.statusline = "%{v:lua.FileIcon()} %f %= %l,%c %P"

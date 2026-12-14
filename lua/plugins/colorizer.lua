@@ -1,19 +1,19 @@
 return {
-    "catgoose/nvim-colorizer.lua",
-    ft = {
-        "css",
-        "scss",
-        "sass",
-        "lua",
+  "catgoose/nvim-colorizer.lua",
+  ft = {
+    "css",
+    "scss",
+    "sass",
+    "lua",
+  },
+  opts = {
+    options = {
+      parsers = {
+        css = true,
+      },
+      display = {
+        mode = "background",
+      },
     },
-    opts = {
-        options = {
-            parsers = {
-                css = true,
-            },
-            display = {
-                mode = "background",
-            },
-        },
-    },
+  },
 }

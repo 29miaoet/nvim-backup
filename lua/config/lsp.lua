@@ -47,7 +47,7 @@ vim.lsp.config("clangd", {
     fallbackFlags = {
       "-std=c++23",
     },
-  }
+  },
 })
 
 vim.lsp.config("jdtls", {
@@ -129,6 +129,5 @@ end)
 
 -- Map <leader>c to code actions
 vim.keymap.set("n", "<leader>c", vim.lsp.buf.code_action, {
-    desc = "LSP Code Actions",
+  desc = "LSP Code Actions",
 })
-

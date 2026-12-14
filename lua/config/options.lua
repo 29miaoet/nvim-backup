@@ -8,7 +8,7 @@ vim.opt.showcmd = true
 vim.opt.fileformats = { "unix", "dos", "mac" }
 
 -- Map jj to close insert mode
-vim.keymap.set('i', 'jj', '<Esc>', { noremap = true })
+vim.keymap.set("i", "jj", "<Esc>", { noremap = true })
 
 -- Set tab length to 4 spaces, and convert tabs into spaces
 vim.opt.tabstop = 4
@@ -17,8 +17,8 @@ vim.opt.expandtab = true
 
 -- Visual tweaks
 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
-vim.api.nvim_set_hl(0, 'LineNr', { fg = '#FFFF00' })
-vim.api.nvim_set_hl(0, 'NonText', { fg = '#0000FF' })
+vim.api.nvim_set_hl(0, "LineNr", { fg = "#FFFF00" })
+vim.api.nvim_set_hl(0, "NonText", { fg = "#0000FF" })
 vim.opt.termguicolors = true
 
 -- Unhighlight matched search text
@@ -53,14 +53,9 @@ _G.FileIcon = function()
     return ""
   end
 
-  local icon = devicons.get_icon(
-    vim.fn.expand("%:t"),
-    nil,
-    { default = true }
-  )
+  local icon = devicons.get_icon(vim.fn.expand("%:t"), nil, { default = true })
 
   return icon or ""
 end
 
 vim.o.statusline = "%{v:lua.FileIcon()} %f %= %l,%c %P"
-

@@ -40,4 +40,3 @@ require("lazy").setup("plugins", {
     enabled = false,
   },
 })
-

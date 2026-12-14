@@ -24,34 +24,38 @@ return {
 
     -- Add cursors above / below
     set({ "n", "x" }, "<C-k>", function()
-        mc.lineAddCursor(-1)
+      mc.lineAddCursor(-1)
     end, { desc = "Add cursor above" })
 
     set({ "n", "x" }, "<C-j>", function()
-        mc.lineAddCursor(1)
+      mc.lineAddCursor(1)
     end, { desc = "Add cursor below" })
 
     -- Add cursor at next / previous match
     set({ "n", "x" }, "<leader>n", function()
-        mc.matchAddCursor(1)
+      mc.matchAddCursor(1)
     end, { desc = "Add cursor at next match" })
 
     set({ "n", "x" }, "<leader>N", function()
-        mc.matchAddCursor(-1)
+      mc.matchAddCursor(-1)
     end, { desc = "Add cursor at previous match" })
 
     -- Skip next / previous match
     set({ "n", "x" }, "<leader>s", function()
-        mc.matchSkipCursor(1)
+      mc.matchSkipCursor(1)
     end, { desc = "Skip next match" })
 
     set({ "n", "x" }, "<leader>S", function()
-        mc.matchSkipCursor(-1)
+      mc.matchSkipCursor(-1)
     end, { desc = "Skip previous match" })
 
     -- Add cursors using an operator
-    set({ "n", "x" }, "ga", mc.addCursorOperator,
-        { desc = "Add cursor operator" })
+    set(
+      { "n", "x" },
+      "ga",
+      mc.addCursorOperator,
+      { desc = "Add cursor operator" }
+    )
 
     -- Mouse cursor support
     set("n", "<C-leftmouse>", mc.handleMouse)
@@ -69,9 +73,8 @@ return {
 
       -- Escape multicursor mode
       layerSet("n", "jj", function()
-          mc.clearCursors()
+        mc.clearCursors()
       end)
     end)
   end,
 }
-

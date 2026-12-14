@@ -1,19 +1,20 @@
 -- Restore last cursor position when opening a file
-local cursor_group = vim.api.nvim_create_augroup('remember_cursor', { clear = true })
+local cursor_group =
+  vim.api.nvim_create_augroup("remember_cursor", { clear = true })
 
-vim.api.nvim_create_autocmd('BufReadPost', {
+vim.api.nvim_create_autocmd("BufReadPost", {
   group = cursor_group,
   callback = function()
-    local line = vim.fn.line('\'"')
-    if line > 0 and line <= vim.fn.line('$') then
+    local line = vim.fn.line("'\"")
+    if line > 0 and line <= vim.fn.line("$") then
       vim.cmd('normal! g`"')
     end
   end,
 })
 
-
 -- Create a group so autocommands don't duplicate
-local tab_adjustments = vim.api.nvim_create_augroup("TabAdjustments", { clear = true })
+local tab_adjustments =
+  vim.api.nvim_create_augroup("TabAdjustments", { clear = true })
 
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
@@ -24,12 +25,24 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Web Development & C++ llvm style, 2 spaces
 vim.api.nvim_create_autocmd("FileType", {
   group = tab_adjustments,
-  pattern = { 
-    "html", "css", "javascript", "typescript", 
-    "javascriptreact", "typescriptreact",
-    "lua", "ruby", "yml", "yaml", "xml",
-    "json", "cpp", "c", "objc", "objcpp",
-    "markdown"
+  pattern = {
+    "html",
+    "css",
+    "javascript",
+    "typescript",
+    "javascriptreact",
+    "typescriptreact",
+    "lua",
+    "ruby",
+    "yml",
+    "yaml",
+    "xml",
+    "json",
+    "cpp",
+    "c",
+    "objc",
+    "objcpp",
+    "markdown",
   },
   callback = function()
     vim.bo.tabstop = 2
@@ -70,7 +83,7 @@ vim.api.nvim_create_autocmd({ "BufWinLeave", "BufWinEnter" }, {
 })
 
 -- Prevent file creation for sensitive information
-vim.api.nvim_create_autocmd({"BufReadPre", "BufNewFile"}, {
+vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
   pattern = { "C:/Users/ruido/Secure/*", "C:/Users/ruido/Secure/**" },
   callback = function()
     vim.opt_local.swapfile = false

@@ -11,15 +11,17 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
--- Set tab length to 4 spaces, and convert tabs into spaces
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
 
 -- Create a group so autocommands don't duplicate
 local tab_adjustments = vim.api.nvim_create_augroup("TabAdjustments", { clear = true })
 
--- Web Development (2 spaces), soft tab
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "r", "o" })
+  end,
+})
+
+-- Web Development & C++ llvm style, 2 spaces
 vim.api.nvim_create_autocmd("FileType", {
   group = tab_adjustments,
   pattern = { 
@@ -38,11 +40,6 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- Automatically initialize and save folds
-vim.opt.foldlevel = 99
-vim.opt.foldlevelstart = 99
-
-vim.opt.viewoptions = { "folds", "cursor" }
-
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(args)
     local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)

@@ -10,6 +10,11 @@ vim.opt.fileformats = { "unix", "dos", "mac" }
 -- Map jj to close insert mode
 vim.keymap.set('i', 'jj', '<Esc>', { noremap = true })
 
+-- Set tab length to 4 spaces, and convert tabs into spaces
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+
 -- Visual tweaks
 vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
 vim.api.nvim_set_hl(0, 'LineNr', { fg = '#FFFF00' })
@@ -22,12 +27,11 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 -- reduce visual noise
 vim.opt.fillchars = { eob = " " }
 
+-- Set folding options
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
 
--- Easy method for commenting multiple lines in python
-vim.keymap.set("v", "<leader>/", ":s/^/#/<CR>", {
-  desc = "Comment selected lines"
-})
-
+vim.opt.viewoptions = { "folds", "cursor" }
 
 -- Use PowerShell as Neovim's shell
 vim.opt.shell = "pwsh"
@@ -59,3 +63,4 @@ _G.FileIcon = function()
 end
 
 vim.o.statusline = "%{v:lua.FileIcon()} %f %= %l,%c %P"
+

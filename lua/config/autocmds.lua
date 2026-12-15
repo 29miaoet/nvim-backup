@@ -92,3 +92,18 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
     vim.opt_local.undofile = false
   end,
 })
+
+-- Filter certain error messages in healthcheck
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "checkhealth",
+  callback = function()
+    vim.bo.modifiable = true
+
+    vim.cmd([[
+      silent! g/Graphics protocol: not supported by this terminal/d
+      silent! g/Win32-OpenSSH lacks ControlMaster/d
+      silent! g/Lockfile is absent, plugin directory is present/d
+      silent! g/found existing packages at/d
+    ]])
+  end,
+})

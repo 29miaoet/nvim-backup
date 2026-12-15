@@ -24,6 +24,12 @@ vim.opt.termguicolors = true
 -- Unhighlight matched search text
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
+-- Exit multicursor mode
+vim.keymap.set("n", "<Esc>", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end)
+
 -- reduce visual noise
 vim.opt.fillchars = { eob = " " }
 

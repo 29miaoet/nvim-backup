@@ -21,14 +21,15 @@ vim.api.nvim_set_hl(0, "LineNr", { fg = "#FFFF00" })
 vim.api.nvim_set_hl(0, "NonText", { fg = "#0000FF" })
 vim.opt.termguicolors = true
 
--- Unhighlight matched search text
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
-
--- Exit multicursor mode
+-- Unhighlight matched search text and exit multicursor mode
 vim.keymap.set("n", "<Esc>", function()
-  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
-  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
-end)
+  vim.cmd.nohlsearch()
+
+  local ns = vim.api.nvim_get_namespaces()["nvim.multicursor"]
+  if ns then
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+  end
+end, { desc = "Clear search highlighting and multicursors" })
 
 -- reduce visual noise
 vim.opt.fillchars = { eob = " " }

@@ -81,41 +81,8 @@ vim.lsp.enable("jdtls")
 vim.lsp.enable("bashls")
 
 -- Custom behavior for erronous code
-_G.DiagnosticStatus = function()
-  local counts = vim.diagnostic.count(0)
-  local result = {}
-
-  local severities = {
-    { severity = vim.diagnostic.severity.ERROR, label = "E" },
-    { severity = vim.diagnostic.severity.WARN, label = "W" },
-    { severity = vim.diagnostic.severity.INFO, label = "I" },
-    { severity = vim.diagnostic.severity.HINT, label = "H" },
-  }
-
-  for _, item in ipairs(severities) do
-    local count = counts[item.severity] or 0
-
-    if count > 0 then
-      local highlight = "DiagnosticSign"
-        .. (
-          item.severity == vim.diagnostic.severity.ERROR and "Error"
-          or item.severity == vim.diagnostic.severity.WARN and "Warn"
-          or item.severity == vim.diagnostic.severity.INFO and "Info"
-          or "Hint"
-        )
-
-      table.insert(
-        result,
-        string.format("%%#%s#%s:%d%%*", highlight, item.label, count)
-      )
-    end
-  end
-
-  return table.concat(result, " ")
-end
-
 vim.opt.statusline =
-  "%{v:lua.FileIcon()} %f %= %{%v:lua.DiagnosticStatus()%} %l, %c %P"
+  "%{v:lua.FileIcon()} %f %= %{%v:lua.vim.diagnostic.status()%} %l, %c %P"
 
 -- Diagnostic configuration
 vim.diagnostic.config({
